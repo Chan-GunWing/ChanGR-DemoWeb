@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <link href="https://fonts.googleapis.com/css?family=Open+Sans" rel="stylesheet" />
+     <style>
+          * {
+               box-sizing: border-box;
+               margin: 0;
+               padding: 0;
+          }
+
+          body {
+               font-family: "Open Sans", sans-serif;
+               background-color: #f0f0f0;
+               display: flex;
+               justify-content: center;
+               align-items: center;
+               height: 100vh;
+          }
+
+          .login-container {
+               background-color: white;
+               padding: 40px;
+               border-radius: 8px;
+               box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+               width: 100%;
+               max-width: 400px;
+          }
+
+          h1 {
+               text-align: center;
+               margin-bottom: 30px;
+               color: #333;
+          }
+
+          .form-group {
+               margin-bottom: 20px;
+          }
+
+          label {
+               display: block;
+               margin-bottom: 8px;
+               color: #666;
+               font-weight: 500;
+          }
+
+          input {
+               width: 100%;
+               padding: 12px;
+               border: 1px solid #ddd;
+               border-radius: 4px;
+               font-size: 16px;
+          }
+
+          button {
+               width: 100%;
+               padding: 12px;
+               background-color: #333;
+               color: white;
+               border: none;
+               border-radius: 4px;
+               font-size: 16px;
+               cursor: pointer;
+               transition: background-color 0.3s ease;
+          }
+
+          button:hover {
+               background-color: #555;
+          }
+
+          .button-group {
+               display: flex;
+               flex-direction: column;
+               gap: 15px;
+               margin-top: 20px;
+          }
+
+          .back-link {
+               display: block;
+               text-align: center;
+               margin-top: 20px;
+               color: #666;
+               text-decoration: none;
+          }
+
+          .back-link:hover {
+               color: #333;
+          }
+     </style>
+     <title>登录页面</title>
+</head>
+
+<body>
+     <div class="login-container">
+          <h1 id="animated-text">用户登录</h1>
+          <form>
+               <div class="form-group">
+                    <label for="username">用户名</label>
+                    <input type="text" id="username" placeholder="请输入用户名">
+               </div>
+               <div class="form-group">
+                    <label for="password">密码</label>
+                    <input type="password" id="password" placeholder="请输入密码">
+               </div>
+               <div class="button-group">
+                    <button type="submit">登录</button>
+                    <button type="button" id="register-btn">注册</button>
+               </div>
+     </div>
+
+     <script>
+          // 打字机动画效果
+          document.addEventListener('DOMContentLoaded', function () {
+               const textElement = document.getElementById('animated-text');
+               const firstText = "babalababa，ChanGR钟意你来！";
+               const finalText = "用户登录";
+               let index = 0;
+               let isDeleting = false;
+               let isSecondText = false;
+
+               function typeWriter() {
+                    const currentText = isSecondText ? finalText : firstText;
+
+                    if (isDeleting) {
+                         textElement.textContent = currentText.substring(0, index - 1);
+                         index--;
+                    } else {
+                         textElement.textContent = currentText.substring(0, index + 1);
+                         index++;
+                    }
+
+                    let typeSpeed = 150;
+
+                    if (isDeleting) {
+                         typeSpeed /= 2; // 删除速度更快
+                    }
+
+                    // 完成第一段文字的显示
+                    if (!isDeleting && index === currentText.length) {
+                         if (!isSecondText) {
+                              // 显示完第一段后，等待一段时间再开始删除
+                              isDeleting = true;
+                              setTimeout(typeWriter, 1000);
+                         } else {
+                              // 完成最终显示
+                              return;
+                         }
+                    } else if (isDeleting && index === 0) {
+                         // 完成删除后，切换到最终文字
+                         isDeleting = false;
+                         isSecondText = true;
+                         setTimeout(typeWriter, 500);
+                    } else {
+                         // 继续打字或删除
+                         setTimeout(typeWriter, typeSpeed);
+                    }
+               }
+
+               // 开始动画
+               typeWriter();
+
+               // 注册按钮事件监听
+               const registerBtn = document.getElementById('register-btn');
+               if (registerBtn) {
+                    registerBtn.addEventListener('click', function () {
+                         window.location.href = '../Register/Register.html';
+                    });
+               }
+          });
+     </script>
+</body>
+
+</html>
